@@ -13,139 +13,189 @@ on:
 jobs:
   deploy-kafka-controller-prod:
     name: Deploy kafka-controller to prod environment
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-controller
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-acls-prod:
     name: Deploy kafka-acls to prod environment
     needs: [ deploy-kafka-controller-prod ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-acls
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-prod:
     name: Deploy kafka to prod environment
     needs: [ deploy-kafka-acls-prod ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-users-prod:
     name: Deploy kafka-users to prod environment
     needs: [ deploy-kafka-prod ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-users
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-schema-registry-prod:
     name: Deploy schema-registry to prod environment
     needs: [ deploy-kafka-prod ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: schema-registry
       environment: prod
       cluster: digdir-fdk-prod
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_PROD_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_PROD_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_PROD_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-controller-demo:
     name: Deploy kafka-controller to demo environment
     needs: [ deploy-schema-registry-prod ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-controller
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-acls-demo:
     name: Deploy kafka-acls to demo environment
     needs: [ deploy-kafka-controller-demo ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-acls
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-demo:
     name: Deploy kafka to demo environment
     needs: [ deploy-kafka-acls-demo ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-kafka-users-demo:
     name: Deploy kafka-users to demo environment
     needs: [ deploy-kafka-demo ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: kafka-users
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
   deploy-schema-registry-demo:
     name: Deploy schema-registry to demo environment
     needs: [ deploy-kafka-demo ]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: schema-registry
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
