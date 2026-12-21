@@ -21,7 +21,6 @@ jobs:
       app_name: kafka-controller
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -40,7 +39,6 @@ jobs:
       app_name: kafka-acls
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,7 +57,6 @@ jobs:
       app_name: kafka
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -78,7 +75,6 @@ jobs:
       app_name: kafka-users
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -97,7 +93,6 @@ jobs:
       app_name: schema-registry
       environment: prod
       cluster: digdir-fdk-prod
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -116,7 +111,6 @@ jobs:
       app_name: kafka-controller
       environment: demo
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -135,7 +129,6 @@ jobs:
       app_name: kafka-acls
       environment: demo
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -154,7 +147,6 @@ jobs:
       app_name: kafka
       environment: demo
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -173,7 +165,6 @@ jobs:
       app_name: kafka-users
       environment: demo
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -192,7 +183,6 @@ jobs:
       app_name: schema-registry
       environment: demo
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
