@@ -24,7 +24,6 @@ jobs:
       app_name: kafka-controller
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,7 +42,6 @@ jobs:
       app_name: kafka-acls
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -62,7 +60,6 @@ jobs:
       app_name: kafka
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -81,7 +78,6 @@ jobs:
       app_name: kafka-users
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -100,7 +96,6 @@ jobs:
       app_name: schema-registry
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
